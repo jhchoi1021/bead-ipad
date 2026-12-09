@@ -74,8 +74,13 @@ body.story #cap{opacity:1}
 #marks button{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;color:var(--mute);font:inherit;font-size:11px;padding:40px 6px 0;cursor:pointer;white-space:nowrap}
 #marks button::before{content:"";position:absolute;left:50%;top:27px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--mute)}
 #marks button.on{color:var(--ink)}#marks button.on::before{background:var(--lime)}
+#navL,#navR{position:fixed;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);font:inherit;font-size:24px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s,background-color 1s,color 1s;display:flex;align-items:center;justify-content:center}
+#navL{left:max(1.2vw,10px)}#navR{right:max(1.2vw,10px)}
+body.story #navL,body.story #navR{opacity:.85;pointer-events:auto}
+body.story #navL.off,body.story #navR.off{opacity:0;pointer-events:none}
 #walker{position:absolute;top:2px;width:14px;height:22px;margin-left:-7px;cursor:grab;pointer-events:auto}
 </style>
+<button id="navL" aria-label="이전">‹</button><button id="navR" aria-label="다음">›</button>
 <footer id="cap"><div><span id="ttl"></span><span id="sub"></span></div><div id="ctl"></div></footer>
 <div id="marks"><div class="rail"></div><canvas id="walker" width="28" height="44"></canvas></div>
 
@@ -110,6 +115,8 @@ body.attract #hint{opacity:1}
 <script src="bead-logo-motion.js"></script>
 <script>
 {
+const DBG=/debug/.test(location.search);let dbgEl=null;
+function log(m){if(!DBG) return;if(!dbgEl){dbgEl=document.createElement('pre');dbgEl.style.cssText='position:fixed;left:8px;top:8px;z-index:99;background:rgba(0,0,0,.75);color:#C6FF3D;font:12px/1.4 monospace;padding:8px;margin:0;pointer-events:none;max-width:60vw;white-space:pre-wrap';document.body.appendChild(dbgEl)}dbgEl.textContent=(dbgEl.textContent+'\n'+m).split('\n').slice(-14).join('\n')}
 const CH=['골목','BEAD','다가가기','타는 법','하루'];
 const STEPS=[
  {id:'alley',ch:0,theme:'dark',ttl:'골목'},
@@ -146,12 +153,17 @@ function lay(name){
   let el;
   if(name.endsWith('.jpg')){el=new Image();el.src='v/'+name;el.decoding='async'}
   else{el=document.createElement('video');el.src='v/'+name+'.mp4';el.muted=true;el.playsInline=true;el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.disablePictureInPicture=true;el.setAttribute('disablepictureinpicture','');el.setAttribute('disableremoteplayback','');el.preload='auto'}
-  stage.appendChild(el);L[name]=el;return el;
+  stage.appendChild(el);L[name]=el;
+  if(el.tagName==='VIDEO'){ /* iPad Safari shows no frame for a seek until the video has played once: play it a moment muted, then stop */
+    el.addEventListener('playing',()=>{if(!el._primed){el._primed=true;if(!el._want) el.pause();log('primed '+name)}},{once:true});
+    const pr=el.play();if(pr&&pr.catch) pr.catch(e=>log('prime fail '+name+': '+e.name));
+  }
+  return el;
 }
 function ready(el){
   if(el.tagName==='IMG') return el.complete?Promise.resolve():new Promise(r=>{el.onload=el.onerror=r});
   if(el.readyState>=2) return Promise.resolve();
-  return new Promise(r=>{el.addEventListener('loadeddata',r,{once:true});el.load&&el.readyState===0&&el.load();setTimeout(r,10000)});
+  return new Promise(r=>{el.addEventListener('loadeddata',r,{once:true});el.addEventListener('canplay',r,{once:true});if(el.paused&&!el._primed){const p=el.play();if(p&&p.catch)p.catch(()=>{})}setTimeout(r,10000)});
 }
 function seek(el,s){return new Promise(r=>{if(Math.abs(el.currentTime-s)<1e-3&&el.readyState>=2) return r();el.addEventListener('seeked',r,{once:true});el.currentTime=s;setTimeout(r,1500)})}
 async function need(names,t){
@@ -167,9 +179,9 @@ async function play(name,t,o={}){
   const el=lay(name);if(!await need([name],t)) return false;
   await seek(el,o.from||0);if(!alive(t)) return false;
   cut(el,o.cls||'');el.playbackRate=o.rate||1;htGo(true);
-  try{await el.play()}catch(e){}
+  el._want=true;try{await el.play()}catch(e){}
   const ok=await new Promise(res=>{const chk=()=>{if(!alive(t)){el.pause();return res(false)}if(el.ended||el.currentTime>=el.duration-0.001) return res(true);requestAnimationFrame(chk)};chk()});
-  htGo(false);return ok;
+  el._want=false;htGo(false);return ok;
 }
 
 /* ---------- progress ---------- */
@@ -196,7 +208,7 @@ function word(html){const w=$('#word');w.innerHTML=html;w.style.opacity=html?1:0
 
 /* ---------- turntable (all-intra video, 72 frames = 5° each) ---------- */
 let tt={name:'tt_drive',i:0,drag:false,last:0};
-function ttShow(){const v=L[tt.name];if(v&&v.readyState>=1&&!v.seeking) v.currentTime=(tt.i+.5)/24}
+function ttShow(){const v=L[tt.name];if(v&&v.readyState>=1&&!v.seeking) v.currentTime=(tt.i+.5)/24;else if(DBG&&v) log('tt wait rs='+v.readyState+' seeking='+v.seeking)}
 function turntable(t){
   let acc=0,prev=performance.now(),shown=-1;
   const loop=now=>{if(!alive(t)) return;
@@ -297,7 +309,7 @@ function goto(n,seq=false){
   if(prev==='alley') bgv.style.opacity=0;
   word('');step=n;
   document.body.dataset.theme=keepSig?'signal':s.theme;
-  caption(s);setProg();
+  caption(s);setProg();$('#navL').classList.toggle('off',n===0);$('#navR').classList.toggle('off',n===STEPS.length-1);
   P[s.id](t,seq?prev:null);
   (PRELOAD[s.id]||[]).forEach(lay);
 }
@@ -339,8 +351,10 @@ addEventListener('pointerup',e=>{if(!down) return;const dx=e.clientX-down.x,dy=e
   if(wasScrub){scrub=false;L.signal.play().catch(()=>{});return}
   if(e.target.closest('button')) return;
   if(wasDrag&&moved) return;
-  if(moved&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():back();return}
-  if(!moved){mode!=='story'||e.clientX>innerWidth*.3?next():back()}});
+  /* story: page only by the arrow buttons (or a long swipe on non-interactive steps); a tap never turns the page */
+  if(mode!=='story'){if(!moved) next();return}
+  const interactive=['bead','sense'].includes(STEPS[step]&&STEPS[step].id);
+  if(!interactive&&moved&&Math.abs(dx)>120&&Math.abs(dx)>Math.abs(dy)*2){dx<0?next():back()}});
 addEventListener('wheel',e=>{e.preventDefault();poke();const now=performance.now();if(now<wheelLock) return;
   wheelAcc+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
   if(Math.abs(wheelAcc)>70){wheelAcc>0?next():back();wheelAcc=0;wheelLock=now+900}},{passive:false});
@@ -351,14 +365,14 @@ $('#hubBtn').addEventListener('pointerup',e=>{e.stopPropagation();
   $('#hub').classList.add('on')});
 $('#hub').addEventListener('pointerup',e=>{if(e.target.id==='hub'){e.stopPropagation();$('#hub').classList.remove('on')}});
 $('#toAttract').addEventListener('pointerup',e=>{e.stopPropagation();attract()});
+$('#navL').addEventListener('pointerup',e=>{e.stopPropagation();back()});
+$('#navR').addEventListener('pointerup',e=>{e.stopPropagation();next()});
 const mk=$('#marks');
 MARKS.forEach(([f,l],i)=>{const b=document.createElement('button');b.textContent=l;b.style.left=(i/(MARKS.length-1)*100)+'%';
   b.addEventListener('pointerup',e=>{e.stopPropagation();const v=L.signal;v.currentTime=f/24;v.play().catch(()=>{})});mk.insertBefore(b,$('#walker'))});
 
 /* ---------- kiosk lock: fullscreen, keep screen awake, block browser gestures ---------- */
 const KIOSK={wake:null};
-const DBG=/debug/.test(location.search);let dbgEl=null;
-function log(m){if(!DBG) return;if(!dbgEl){dbgEl=document.createElement('pre');dbgEl.style.cssText='position:fixed;left:8px;top:8px;z-index:99;background:rgba(0,0,0,.75);color:#C6FF3D;font:12px/1.4 monospace;padding:8px;margin:0;pointer-events:none;max-width:60vw;white-space:pre-wrap';document.body.appendChild(dbgEl)}dbgEl.textContent=(dbgEl.textContent+'\n'+m).split('\n').slice(-14).join('\n')}
 function goFull(){
   const d=document;
   if(d.fullscreenElement||d.webkitFullscreenElement||d.webkitIsFullScreen) return;
@@ -390,7 +404,7 @@ addEventListener('beforeunload',e=>{e.preventDefault();e.returnValue=''});
 
 addEventListener('resize',resize);
 resize();attract();poke();
-log('v3 · fsEnabled='+document.fullscreenEnabled+' webkit='+document.webkitFullscreenEnabled+' standalone='+navigator.standalone+' · '+navigator.userAgent.slice(0,90));
+log('v5 · fsEnabled='+document.fullscreenEnabled+' webkit='+document.webkitFullscreenEnabled+' standalone='+navigator.standalone+' · '+navigator.userAgent.slice(0,90));
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>log('fs now: '+!!(document.fullscreenElement||document.webkitFullscreenElement))));
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
