@@ -1,5 +1,5 @@
 /* BEAD kiosk: cache everything once, then run fully offline. Handles video Range requests (Safari). */
-const CACHE='bead-v2';
+const CACHE='bead-v3';
 const FILES=['./','index.html','bead-logo-motion.js','manifest.json','i/for.png','i/ht.png','i/logo.png','i/icon180.png','i/icon192.png','i/icon512.png',
 'v/attract.mp4','v/T1.mp4','v/T2.mp4','v/T3.mp4','v/T4.mp4','v/T5.mp4','v/T6.mp4','v/bike.mp4','v/bike_loaded.jpg','v/board.mp4','v/crab.mp4','v/drive.mp4',
 'v/ramp.mp4','v/side.mp4','v/signal.mp4','v/signal_neutral.jpg','v/spin.mp4','v/spin_rev.mp4','v/tt_board.mp4','v/tt_drive.mp4'];
@@ -11,6 +11,8 @@ self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET') return;
   e.respondWith((async()=>{
     const c=await caches.open(CACHE);
+    const isPage=req.mode==='navigate'||/\/(index\.html)?$/.test(new URL(req.url).pathname)||/\.(js|json)$/.test(new URL(req.url).pathname);
+    if(isPage){try{const r=await fetch(req,{cache:'no-store'});if(r.ok){c.put(req,r.clone());return r}}catch(err){}}
     const url=new URL(req.url);let hit=await c.match(url.pathname.endsWith('/')?url.pathname+'index.html':req,{ignoreSearch:true})||await c.match(req,{ignoreSearch:true});
     if(!hit){try{const r=await fetch(req);if(r.ok&&!req.headers.get('range')) c.put(req,r.clone());return r}catch(err){return new Response('',{status:504})}}
     const range=req.headers.get('range');
