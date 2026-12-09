@@ -366,7 +366,8 @@ async function keepAwake(){
   try{if('wakeLock' in navigator&&!KIOSK.wake&&document.visibilityState==='visible'){KIOSK.wake=await navigator.wakeLock.request('screen');KIOSK.wake.addEventListener('release',()=>{KIOSK.wake=null})}}catch(e){}
 }
 /* every touch re-enters fullscreen (if it was left) and re-takes the wake lock */
-addEventListener('pointerdown',()=>{goFull();keepAwake()},{capture:true});
+/* Safari only lets fullscreen start from a finished tap (touchend / click), not from pointerdown */
+['pointerup','touchend','click'].forEach(ev=>addEventListener(ev,()=>{goFull();keepAwake()},{capture:true}));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible') keepAwake()});
 /* no long-press menu, text selection, drag, pinch or double-tap zoom */
 ['contextmenu','selectstart','dragstart','gesturestart','gesturechange','gestureend','dblclick'].forEach(ev=>addEventListener(ev,e=>e.preventDefault(),{passive:false,capture:true}));
