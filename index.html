@@ -152,6 +152,10 @@ body.attract #hint{opacity:1}
 #resDrt .hl{background:rgba(198,255,61,.08);color:var(--ink);font-weight:500}
 #resDrt thead .hl{color:var(--lime);border-radius:10px 10px 0 0}
 #resDrt tbody tr:last-child .hl{border-radius:0 0 10px 10px}
+#desc{position:fixed;left:calc(max(3.5vw,22px) - 14px);top:112px;width:min(30vw,330px);padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .6s;pointer-events:none;z-index:9}
+#desc.on{opacity:1}
+#desc b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:8px}
+#desc span{display:block;font-size:13.5px;line-height:1.65;color:var(--mute)}
 #resBig{position:fixed;inset:0;background:rgba(10,13,17,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
 #resBig.on{opacity:1;pointer-events:auto}
 #resBig img{max-width:88vw;max-height:84vh;border-radius:10px}
@@ -161,7 +165,7 @@ body.attract #hint{opacity:1}
  <div id="resL">
   <div class="kick" id="resK">01 골목</div>
   <h2 id="resH">수요응답형 교통.</h2>
-  <div id="tabs"><button class="chip on" data-t="drt">DRT</button><button class="chip" data-t="shade">교통 음영</button><button class="chip" data-t="now">서울의 골목</button><button class="chip" data-t="site">현장</button><button class="chip" data-t="move">이동</button></div>
+  <div id="tabs"><button class="chip on" data-t="drt">DRT</button><button class="chip" data-t="shade">교통 음영</button><button class="chip" data-t="now">서울의 골목</button><button class="chip" data-t="site">현장</button></div>
   <div class="pane on" data-p="drt" data-h="수요응답형 교통." data-k="01 골목 · DRT">
    <p><b>정해진 노선 대신, 부르는 곳으로.</b> DRT(Demand Responsive Transport)는 승객의 실시간 호출에 맞춰 경로와 정차 위치를 바꾸는 대중교통이다. 버스처럼 함께 타고, 택시처럼 가까이 온다.</p>
   </div>
@@ -177,10 +181,6 @@ body.attract #hint{opacity:1}
    <p>언덕을 따라 꺾이는 좁은 길, 길가를 채운 주차, 계단과 급경사. 사진을 누르면 크게 볼 수 있다.</p>
    <p><b>기존 승합차형 DRT로는 들어가기 어려운 곳.</b> 한국 어디서나 볼 수 있는 이 골목에 맞는 자율주행 차량과 시스템, BEAD를 만들었다.</p>
    <button class="chip" id="toBead">BEAD 보기 ›</button>
-  </div>
-  <div class="pane" data-p="move" data-h="이동." data-k="01 골목 · 생활이동">
-   <p><b>사람들은 어떻게 움직이나.</b> 수도권 생활이동 데이터로 성산2동에 드나드는 이동을 시간대별로 본다.</p>
-   <div class="wip">준비 중 — 데이터 정리 후 들어감 (전시 화면에는 아직 안 보임)</div>
   </div>
  </div>
  <div id="resR">
@@ -198,6 +198,7 @@ body.attract #hint{opacity:1}
   <div id="resPh"><img src="r/f1.jpg" alt=""><img src="r/f2.jpg" alt=""><img src="r/f3.jpg" alt=""><img src="r/f4.jpg" alt=""><img src="r/f5.jpg" alt=""><img src="r/f6.jpg" alt=""></div>
  </div>
 </section>
+<div id="desc"><b></b><span></span></div>
 <div id="resBig"><img alt=""></div>
 <div id="word"></div>
 <div id="hint"><i></i>화면을 터치해 보세요<span>Touch to begin</span></div>
@@ -407,7 +408,7 @@ function goto(n,seq=false){
   if(prev==='alley') bgv.style.opacity=0;
   word('');step=n;
   document.body.dataset.theme=keepSig?'signal':s.theme;
-  caption(s);setProg();$('#navL').classList.toggle('off',n===0);$('#navR').classList.toggle('off',n===STEPS.length-1);
+  caption(s);desc(s.id);setProg();$('#navL').classList.toggle('off',n===0);$('#navR').classList.toggle('off',n===STEPS.length-1);
   P[s.id](t,seq?prev:null);
   (PRELOAD[s.id]||[]).forEach(lay);
 }
@@ -427,7 +428,7 @@ async function intro(){
 
 /* ---------- attract ---------- */
 function attract(){
-  ++TOK;mode='attract';step=-1;sigOff();cut(null);word('');$('#up').classList.remove('on');$('#res').classList.remove('on');$('#resBig').classList.remove('on');$('#hub').classList.remove('on');$('#logo').style.opacity=0;if(LM) LM.stop();
+  ++TOK;mode='attract';step=-1;sigOff();cut(null);word('');$('#up').classList.remove('on');$('#res').classList.remove('on');$('#resBig').classList.remove('on');$('#desc').classList.remove('on');$('#hub').classList.remove('on');$('#logo').style.opacity=0;if(LM) LM.stop();
   document.body.className='attract';document.body.dataset.theme='dark';bgv.style.opacity=1;bgv.play().catch(()=>{});
   lay('tt_drive');
 }
@@ -508,13 +509,25 @@ function resTab(k){
   let P=null;document.querySelectorAll('#res .pane').forEach(p=>{const on=p.dataset.p===k;p.classList.toggle('on',on);if(on) P=p});
   if(P){$('#resH').textContent=P.dataset.h;$('#resK').textContent=P.dataset.k}
   $('#resPh').classList.toggle('on',k==='site');$('#resDrt').classList.toggle('on',k==='drt');
-  const M=$('#resMap');M.classList.toggle('dim',k==='move');M.classList.toggle('mid',k==='shade');M.classList.toggle('zone',k==='now');
+  const M=$('#resMap');M.classList.toggle('mid',k==='shade');M.classList.toggle('zone',k==='now');
   M.style.opacity=(k==='site'||k==='drt')?0:'';
 }
 document.querySelectorAll('#tabs .chip').forEach(b=>b.addEventListener('pointerup',e=>{e.stopPropagation();poke();resTab(b.dataset.t)}));
 document.querySelectorAll('#resPh img').forEach(im=>im.addEventListener('pointerup',e=>{e.stopPropagation();poke();const B=$('#resBig');B.querySelector('img').src=im.src;B.classList.add('on')}));
 $('#toBead').addEventListener('pointerup',e=>{e.stopPropagation();poke();next()});
 $('#resBig').addEventListener('pointerup',e=>{e.stopPropagation();$('#resBig').classList.remove('on')});
+
+/* ---------- step descriptions ---------- */
+const DESC={
+ bead:['골목을 위한 작은 자율주행 캡슐.','폭 1.4m, 길이 3.7m, 6인승. 승객은 모두 바깥을 향해 앉고, 커다란 문이 그대로 창이 된다. 끌어서 돌려 보세요.'],
+ move:['네 바퀴가 따로 돈다.','바퀴마다 인휠 모터와 90° 조향이 들어 있어 똑바로 가다가도 옆으로 걷고(크랩 워킹), 제자리에서 돈다. 폭 4m 남짓한 골목에서도 방향을 바꿀 수 있다.'],
+ sense:['사람을 알아보는 띠.','차체를 두른 시그널 띠가 주변 보행자를 빛으로 보여 준다. 옆을 지나면 옆으로, 앞을 건너면 앞으로 빛이 흐르고, 멈출 때는 STOP을 띄운다.'],
+ board:['내려앉고, 열린다.','탈 때는 캡슐 전체가 바닥 가까이 내려앉는다. 위 문은 접히며 올라가고, 아래 문은 계단이 되어 펼쳐진다.'],
+ wheel:['휠체어도 그대로.','아래 문이 경사로가 되어 바닥까지 닿고, 접이식 좌석을 접으면 휠체어 자리가 생긴다. 차 안 바닥과 경사로 사이에 턱이 없다.'],
+ bike:['자전거도 싣고.','차체 옆면의 거치대를 펼쳐 자전거를 싣는다. 역까지 가는 언덕길도 자전거와 함께.']
+};
+function desc(id){const D=$('#desc'),d=DESC[id];if(!d){D.classList.remove('on');return}
+  D.querySelector('b').textContent=d[0];D.querySelector('span').textContent=d[1];D.classList.add('on')}
 resize();attract();poke();
 log('v5 · fsEnabled='+document.fullscreenEnabled+' webkit='+document.webkitFullscreenEnabled+' standalone='+navigator.standalone+' · '+navigator.userAgent.slice(0,90));
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>log('fs now: '+!!(document.fullscreenElement||document.webkitFullscreenElement))));
