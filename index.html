@@ -558,7 +558,7 @@ addEventListener('keydown',e=>{
   const ok=['ArrowRight','ArrowLeft',' ','Enter'].includes(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey;
   if(!ok){e.preventDefault();e.stopImmediatePropagation()}
 },{capture:true});
-addEventListener('beforeunload',e=>{e.preventDefault();e.returnValue=''});
+if(window.top===window) addEventListener('beforeunload',e=>{e.preventDefault();e.returnValue=''});
 
 addEventListener('resize',resize);
 

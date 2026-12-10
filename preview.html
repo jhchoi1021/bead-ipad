@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>BEAD · iPad 미리보기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#2a2d31;font:13px/1.4 -apple-system,system-ui,sans-serif;color:#cfd4da}
+#bar{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#1c1e21;z-index:2}
+#bar button{font:inherit;color:inherit;background:#33373c;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+#bar button.on{background:#e8edf2;color:#15181c}
+#bar span{opacity:.6;margin-left:auto}
+#wrap{position:fixed;top:44px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
+#dev{background:#000;border-radius:26px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:center}
+iframe{display:block;border:0;border-radius:12px;background:#131a22}
+</style></head><body>
+<div id="bar">
+ <button data-o="p" class="on">세로 820×1180</button><button data-o="l">가로 1180×820</button>
+ <button id="res">리서치 포함</button><button id="reload">새로고침</button>
+ <span>iPad Air 10.9" 화면 크기 그대로, 창에 맞게 축소해서 보여 줌</span>
+</div>
+<div id="wrap"><div id="dev"><iframe id="f"></iframe></div></div>
+<script>
+let o='p',res=false;const f=document.getElementById('f'),dev=document.getElementById('dev');
+function load(){f.src='index.html'+(res?'?research':'')}
+function fit(){const w=o==='p'?820:1180,h=o==='p'?1180:820;f.width=w;f.height=h;
+ const s=Math.min((innerWidth-40)/(w+28),(innerHeight-44-40)/(h+28),1);dev.style.transform='scale('+s+')'}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{o=b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===b));fit()});
+document.getElementById('res').onclick=e=>{res=!res;e.target.classList.toggle('on',res);load()};
+document.getElementById('reload').onclick=load;
+addEventListener('resize',fit);fit();load();
+</script></body></html>
