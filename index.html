@@ -129,12 +129,24 @@ body.attract #hint{opacity:1}
 .big div{font-size:clamp(34px,3.6vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1}
 .big span{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:6px}
 #resR{position:absolute;left:40vw;right:0;top:96px;bottom:92px}
-#resMap{position:absolute;inset:0 70px 0 0;width:calc(100% - 70px);width:100%;height:100%;object-fit:contain;transition:opacity .6s}
+#resMap{position:absolute;inset:0 70px 0 0;transition:opacity .6s}
+#resMap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #resMap.dim{opacity:.18}
 #resPh{position:absolute;inset:0 84px 0 0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
 #resPh.on{opacity:1;pointer-events:auto}
 #resPh img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:10px;cursor:pointer}
 #resPh.on img{pointer-events:auto}
+#resDrt{position:absolute;inset:0 84px 0 0;display:flex;align-items:center;opacity:0;transition:opacity .6s}
+#resDrt.on{opacity:1}
+#resDrt table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+#resDrt th,#resDrt td{text-align:left;vertical-align:top;padding:14px 14px;border-top:1px solid var(--line);font-weight:400}
+#resDrt thead th{border-top:0;font-size:18px;font-weight:700;padding-bottom:16px;vertical-align:bottom}
+#resDrt thead th small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:4px}
+#resDrt tbody th{color:var(--mute);font-size:12px;width:16%}
+#resDrt td{color:var(--mute)}
+#resDrt .hl{background:rgba(198,255,61,.08);color:var(--ink);font-weight:500}
+#resDrt thead .hl{color:var(--lime);border-radius:10px 10px 0 0}
+#resDrt tbody tr:last-child .hl{border-radius:0 0 10px 10px}
 #resBig{position:fixed;inset:0;background:rgba(10,13,17,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
 #resBig.on{opacity:1;pointer-events:auto}
 #resBig img{max-width:88vw;max-height:84vh;border-radius:10px}
@@ -144,7 +156,7 @@ body.attract #hint{opacity:1}
  <div id="resL">
   <div class="kick">01 골목</div>
   <h2>성산2동.</h2>
-  <div id="tabs"><button class="chip on" data-t="now">현황</button><button class="chip" data-t="site">현장</button><button class="chip" data-t="move">이동</button></div>
+  <div id="tabs"><button class="chip on" data-t="now">현황</button><button class="chip" data-t="site">현장</button><button class="chip" data-t="drt">DRT</button><button class="chip" data-t="move">이동</button></div>
   <div class="pane on" data-p="now">
    <p><b>다세대·다가구 주택이 빽빽한 언덕 동네.</b> 폭 4m 남짓한 골목, 15%가 넘는 경사, 양쪽에 늘어선 주차. 버스도 택시도 들어오기 어려운 이곳이 BEAD가 다니는 곳이다.</p>
    <div class="big"><div>3.8만<span>성산2동 인구</span></div><div>1.4만<span>마포구청역 하루 승차</span></div><div>15%<span>설계 기준 경사 (진입각 25°)</span></div></div>
@@ -152,13 +164,27 @@ body.attract #hint{opacity:1}
   <div class="pane" data-p="site">
    <p><b>걸어서 본 골목.</b> 언덕을 따라 꺾이는 좁은 길, 길가를 채운 주차, 계단과 급경사. 사진을 누르면 크게 볼 수 있다.</p>
   </div>
+  <div class="pane" data-p="drt">
+   <p><b>고정 노선에서, 부르는 곳으로.</b> DRT(수요응답형 교통)는 실시간 호출에 맞춰 경로를 바꾸는 대중교통이다. 버스처럼 함께 타고, 택시처럼 가까이 온다.</p>
+   <p>BEAD는 출퇴근 시간엔 여러 대가 줄지어 역까지 실어 나르고, 한산한 시간엔 한 대씩 흩어져 골목 안까지 들어간다.</p>
+  </div>
   <div class="pane" data-p="move">
    <p><b>사람들은 어떻게 움직이나.</b> 수도권 생활이동 데이터로 성산2동에 드나드는 이동을 시간대별로 본다.</p>
    <div class="wip">준비 중 — 데이터 정리 후 들어감 (전시 화면에는 아직 안 보임)</div>
   </div>
  </div>
  <div id="resR">
-  <img id="resMap" src="r/map.svg" alt="성산2동 건물 지도, 다세대·다가구 주택지 강조">
+  <div id="resMap"><img src="r/roads.webp" alt=""><img src="r/map.svg" alt="성산2동 도로·건물 지도, 다세대·다가구 주택지 강조"></div>
+  <div id="resDrt"><table>
+   <thead><tr><th></th><th>노선버스</th><th class="hl">DRT<small>고정 노선과 택시 사이</small></th><th>택시</th></tr></thead>
+   <tbody>
+    <tr><th>운행 경로</th><td>고정된 노선 반복</td><td class="hl">실시간 수요에 따른 가변 경로</td><td>출발지 → 목적지 직행</td></tr>
+    <tr><th>시간</th><td>고정 시간표</td><td class="hl">실시간 호출</td><td>즉시 호출</td></tr>
+    <tr><th>정류장</th><td>지정 정류장만 정차</td><td class="hl">가상 정류장 포함, 유연한 정차</td><td>Door-to-Door</td></tr>
+    <tr><th>수송 인원</th><td>40–80인</td><td class="hl">6–15인</td><td>1–4인</td></tr>
+    <tr><th>장점</th><td>대량 수송, 정시성</td><td class="hl">효율적 배분, 가까운 서비스</td><td>최단 경로</td></tr>
+    <tr><th>한계</th><td>수요 적은 구간도 빈 차로 운행</td><td class="hl">피크 때 대기 발생</td><td>공공 서비스가 아님</td></tr>
+   </tbody></table></div>
   <div id="resPh"><img src="r/f1.jpg" alt=""><img src="r/f2.jpg" alt=""><img src="r/f3.jpg" alt=""><img src="r/f4.jpg" alt=""><img src="r/f5.jpg" alt=""><img src="r/f6.jpg" alt=""></div>
  </div>
 </section>
@@ -470,7 +496,7 @@ addEventListener('resize',resize);
 function resTab(k){
   document.querySelectorAll('#tabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
   document.querySelectorAll('#res .pane').forEach(p=>p.classList.toggle('on',p.dataset.p===k));
-  $('#resPh').classList.toggle('on',k==='site');$('#resMap').classList.toggle('dim',k!=='now');
+  $('#resPh').classList.toggle('on',k==='site');$('#resDrt').classList.toggle('on',k==='drt');$('#resMap').classList.toggle('dim',k!=='now');$('#resMap').style.opacity=(k==='site'||k==='drt')?0:'';
 }
 document.querySelectorAll('#tabs .chip').forEach(b=>b.addEventListener('pointerup',e=>{e.stopPropagation();poke();resTab(b.dataset.t)}));
 document.querySelectorAll('#resPh img').forEach(im=>im.addEventListener('pointerup',e=>{e.stopPropagation();poke();const B=$('#resBig');B.querySelector('img').src=im.src;B.classList.add('on')}));
