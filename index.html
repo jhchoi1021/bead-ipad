@@ -152,10 +152,15 @@ body.attract #hint{opacity:1}
 #resDrt .hl{background:rgba(198,255,61,.08);color:var(--ink);font-weight:500}
 #resDrt thead .hl{color:var(--lime);border-radius:10px 10px 0 0}
 #resDrt tbody tr:last-child .hl{border-radius:0 0 10px 10px}
-#desc{position:fixed;left:calc(max(3.5vw,22px) - 14px);top:112px;width:min(30vw,330px);padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .6s;pointer-events:none;z-index:9}
-#desc.on{opacity:1}
-#desc b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:8px}
-#desc span{display:block;font-size:13.5px;line-height:1.65;color:var(--mute)}
+#desc{position:fixed;left:max(3.5vw,22px);top:116px;opacity:0;transition:opacity .6s;pointer-events:none;z-index:9}
+#desc.on{opacity:1;pointer-events:auto}
+#descBtn{font:inherit;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px 0 12px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+#descBtn i{width:20px;height:20px;border-radius:50%;border:1px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;line-height:1;transition:transform .3s}
+#desc.open #descBtn i{transform:rotate(45deg)}
+#descBox{width:min(30vw,330px);margin-top:8px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s;pointer-events:none}
+#desc.open #descBox{opacity:1;transform:none}
+#descBox b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:8px}
+#descBox span{display:block;font-size:13.5px;line-height:1.65;color:var(--mute)}
 #resBig{position:fixed;inset:0;background:rgba(10,13,17,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
 #resBig.on{opacity:1;pointer-events:auto}
 #resBig img{max-width:88vw;max-height:84vh;border-radius:10px}
@@ -198,7 +203,7 @@ body.attract #hint{opacity:1}
   <div id="resPh"><img src="r/f1.jpg" alt=""><img src="r/f2.jpg" alt=""><img src="r/f3.jpg" alt=""><img src="r/f4.jpg" alt=""><img src="r/f5.jpg" alt=""><img src="r/f6.jpg" alt=""></div>
  </div>
 </section>
-<div id="desc"><b></b><span></span></div>
+<div id="desc"><button id="descBtn"><i>+</i>설명</button><div id="descBox"><b></b><span></span></div></div>
 <div id="resBig"><img alt=""></div>
 <div id="word"></div>
 <div id="hint"><i></i>화면을 터치해 보세요<span>Touch to begin</span></div>
@@ -527,7 +532,8 @@ const DESC={
  bike:['자전거도 싣고.','차체 옆면의 거치대를 펼쳐 자전거를 싣는다. 역까지 가는 언덕길도 자전거와 함께.']
 };
 function desc(id){const D=$('#desc'),d=DESC[id];if(!d){D.classList.remove('on');return}
-  D.querySelector('b').textContent=d[0];D.querySelector('span').textContent=d[1];D.classList.add('on')}
+  D.classList.remove('open');D.querySelector('b').textContent=d[0];D.querySelector('span').textContent=d[1];D.classList.add('on')}
+$('#descBtn').addEventListener('pointerup',e=>{e.stopPropagation();poke();$('#desc').classList.toggle('open')});
 resize();attract();poke();
 log('v5 · fsEnabled='+document.fullscreenEnabled+' webkit='+document.webkitFullscreenEnabled+' standalone='+navigator.standalone+' · '+navigator.userAgent.slice(0,90));
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>log('fs now: '+!!(document.fullscreenElement||document.webkitFullscreenElement))));
