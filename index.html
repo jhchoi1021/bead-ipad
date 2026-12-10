@@ -367,7 +367,7 @@ const pedS={xs:[],al:[],dir:[1,1],type:[],ph:[0,0],mv:[0,0],last:0};
 function pedsOn(on){const c=$('#peds');if(on){Object.assign(c.style,{left:RR.x+'px',top:RR.y+'px',width:RR.w+'px',height:RR.h+'px'});
   const d=Math.min(2,devicePixelRatio||1);c.width=Math.round(RR.w*d);c.height=Math.round(RR.h*d)}c.style.opacity=on?1:0}
 const SIL={side:{im:new Image(),w:145,h:249},front:{im:new Image(),w:89,h:249}};SIL.side.im.src='r/sil_side.webp';SIL.front.im.src='r/sil_front.webp';
-const PEDQ=/peds/.test(location.search);
+const PEDQ=!/nopeds/.test(location.search);
 const pedOC=document.createElement('canvas'),pedOG=pedOC.getContext('2d',{willReadFrequently:true});
 function pedsDraw(f,now,playing){
   const c=$('#peds'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);
