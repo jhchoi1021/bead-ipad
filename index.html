@@ -363,26 +363,37 @@ function drawWalker(ph){const c=$('#walker'),g=c.getContext('2d');g.clearRect(0,
 
 /* pedestrians walking in front of the band (x from the band blobs, per video frame) */
 const PEDS=[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[0.878],[0.876],[0.874],[0.867],[0.867],[0.867],[0.867],[0.865],[0.865],[0.864],[0.863],[0.862],[0.86],[0.86],[0.86],[0.86],[0.86],[0.86],[0.86],[0.858],[0.858],[0.858],[0.858],[0.857],[0.857],[0.856],[0.856],[0.856],[0.856],[0.856],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.855],[0.856],[0.856],[0.856],[0.856],[0.856],[0.856],[0.856],[0.854],[0.854],[0.854],[0.854],[0.854],[0.848],[0.847],[0.846],[0.84],[0.833],[0.831],[0.825],[0.819],[0.809],[0.799],[0.789],[0.779],[0.769],[0.758],[0.748],[0.737],[0.728],[0.717],[0.706],[0.689],[0.667],[0.656],[0.641],[0.629],[0.618],[0.607],[0.597],[0.585],[0.575],[0.568],[0.558],[0.558],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[0.123],[0.123],[0.126],[0.126],[0.13],[0.13],[0.13],[0.134],[0.134],[0.134],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14],[0.14,0.878],[0.14,0.876],[0.14,0.873],[0.141,0.867],[0.141,0.865],[0.141,0.866],[0.143,0.865],[0.143,0.865],[0.143,0.862],[0.143,0.861],[0.143,0.861],[0.143,0.86],[0.143,0.86],[0.143,0.859],[0.143,0.857],[0.143,0.857],[0.143,0.857],[0.143,0.857],[0.143,0.856],[0.143,0.856],[0.143,0.856],[0.143,0.856],[0.143,0.856],[0.143,0.856],[0.143,0.856],[0.143,0.854],[0.143,0.854],[0.143,0.854],[0.143,0.854],[0.143,0.854],[0.143,0.854],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.143,0.855],[0.141,0.855],[0.141,0.855],[0.14,0.855],[0.14,0.855],[0.14,0.855],[0.14,0.853],[0.14,0.853],[0.14,0.853],[0.14,0.854],[0.14,0.854],[0.14,0.857],[0.14,0.857],[0.14,0.857],[0.14,0.857],[0.14,0.857],[0.14,0.857],[0.14,0.857],[0.14,0.857],[0.14,0.857],[0.14,0.858],[0.14,0.858],[0.14,0.858],[0.14,0.858],[0.14,0.858],[0.14,0.86],[0.14,0.86],[0.14,0.86],[0.14,0.86],[0.143,0.86],[0.143,0.854],[0.143,0.855],[0.143,0.855],[0.138,0.854],[0.854],[0.853],[0.853],[0.853],[0.854],[0.855],[0.855],[0.855],[],[],[],[],[],[],[0.86],[0.862],[0.865],[0.863],[0.86],[0.86],[0.858],[0.857],[0.856],[0.855],[0.852],[0.85],[0.85],[0.846],[0.846],[0.846],[0.846],[0.841],[0.84],[0.835],[0.835],[0.829],[0.829],[0.824],[0.819],[0.819],[0.817],[0.812],[0.812],[0.806],[0.801],[0.795],[0.732],[0.728],[0.717],[0.706],[0.694],[0.685],[0.673],[0.662],[0.651],[0.64],[0.629],[0.618],[0.606],[0.596],[0.585],[0.573],[0.563],[0.552],[0.541],[0.529],[0.518],[0.503],[0.491],[0.48],[0.464],[0.453],[0.442],[0.431],[0.42],[0.409],[0.397],[0.387],[0.376],[0.364],[0.354],[0.343],[0.331],[0.321],[0.31],[0.299],[0.288],[0.277],[0.268],[0.262],[0.252],[0.246],[0.236],[0.227],[0.222],[0.216],[0.207],[0.203],[0.194],[0.189],[0.186],[0.184],[0.178],[0.177],[0.17],[0.168],[0.204],[0.2],[0.195],[0.187],[0.181],[0.181],[0.174],[0.169],[0.169],[0.165],[0.161],[0.157],[0.156],[0.152],[0.152],[0.146],[0.146],[0.146],[0.179],[0.174],[0.169],[0.169],[0.164],[0.164],[0.16],[0.155],[0.155],[0.15],[0.15],[0.15],[0.146],[0.146],[0.142],[0.142],[0.138],[0.138],[0.138],[0.137],[0.134],[0.134],[0.134],[0.134],[0.13],[0.13],[0.13],[0.13],[0.133],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
-const pedS={xs:[],al:[],dir:[1,1],t:0};
+const pedS={xs:[],al:[],dir:[1,1],type:[],ph:[0,0],mv:[0,0],last:0};
 function pedsOn(on){const c=$('#peds');if(on){Object.assign(c.style,{left:RR.x+'px',top:RR.y+'px',width:RR.w+'px',height:RR.h+'px'});
   const d=Math.min(2,devicePixelRatio||1);c.width=Math.round(RR.w*d);c.height=Math.round(RR.h*d)}c.style.opacity=on?1:0}
 const SIL={side:{im:new Image(),w:145,h:249},front:{im:new Image(),w:89,h:249}};SIL.side.im.src='r/sil_side.webp';SIL.front.im.src='r/sil_front.webp';
+const PEDQ=/peds/.test(location.search);
+const pedOC=document.createElement('canvas'),pedOG=pedOC.getContext('2d',{willReadFrequently:true});
 function pedsDraw(f,now,playing){
   const c=$('#peds'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);
   const F=Math.max(0,Math.min(PEDS.length-1,Math.round(f))),want=PEDS[F]||[];
+  const dt=pedS.last?Math.min(.1,(now-pedS.last)/1000):0;pedS.last=now;
   for(let i=0;i<2;i++){const tx=want[i];
-    if(tx!=null){if(pedS.xs[i]==null||Math.abs(pedS.xs[i]-tx)>.25) pedS.xs[i]=tx;pedS.xs[i]+=(tx-pedS.xs[i])*.25;pedS.al[i]=Math.min(1,(pedS.al[i]||0)+.06)}
-    else pedS.al[i]=Math.max(0,(pedS.al[i]||0)-.05)}
-  if(playing) pedS.t+=1;const k=Math.floor(pedS.t/2)%42;
+    if(tx!=null){
+      if(pedS.xs[i]==null||(pedS.al[i]||0)<.02||Math.abs(pedS.xs[i]-tx)>.2){if(pedS.xs[i]!=null&&Math.abs(pedS.xs[i]-tx)>.2) pedS.al[i]=0;pedS.xs[i]=tx;
+        const pa=(PEDS[Math.max(0,F-40)]||[])[i],pb=(PEDS[Math.min(PEDS.length-1,F+40)]||[])[i];
+        const dx=(pa!=null&&pb!=null)?pb-pa:0;pedS.type[i]=Math.abs(dx)>.04?'side':'front';pedS.dir[i]=dx<0?-1:1;pedS.ph[i]=0}
+      const ox=pedS.xs[i];pedS.xs[i]+=(tx-pedS.xs[i])*.08;pedS.mv[i]=Math.abs(pedS.xs[i]-ox)*w;
+      pedS.al[i]=Math.min(1,(pedS.al[i]||0)+dt*1.6)}
+    else pedS.al[i]=Math.max(0,(pedS.al[i]||0)-dt*1.2)}
+  const dh=h*.9,y0=h*.99-dh,rows=58,pitch=dh/rows;
   for(let i=0;i<2;i++){const a=pedS.al[i]||0;if(a<=.01||pedS.xs[i]==null) continue;
-    const pa=(PEDS[Math.max(0,F-8)]||[])[i],pb=(PEDS[Math.min(PEDS.length-1,F+8)]||[])[i];
-    const dx=(pa!=null&&pb!=null)?pb-pa:0,S=Math.abs(dx)>.03?SIL.side:SIL.front;if(Math.abs(dx)>.03) pedS.dir[i]=dx<0?-1:1;
-    if(!S.im.complete) continue;
-    const dh=h*.94,dw=dh*S.w/S.h,cx=pedS.xs[i]*w,y=h*.99-dh;
-    g.save();g.globalAlpha=a*.32;
-    if(S===SIL.side&&pedS.dir[i]<0){g.translate(cx,0);g.scale(-1,1);g.drawImage(S.im,k*S.w,0,S.w,S.h,-dw/2,y,dw,dh)}
-    else g.drawImage(S.im,k*S.w,0,S.w,S.h,cx-dw/2,y,dw,dh);
-    g.restore()}
+    const S=SIL[pedS.type[i]||'front'];if(!S.im.complete) continue;
+    if(playing){ if(pedS.type[i]==='side') pedS.ph[i]+=(pedS.mv[i]||0)/(1.16*dh/1.8)*42; else pedS.ph[i]+=dt*42/2.6 }
+    const k=Math.floor(pedS.ph[i])%42,cols=Math.round(rows*S.w/S.h);
+    pedOC.width=cols;pedOC.height=rows;pedOG.clearRect(0,0,cols,rows);
+    if(pedS.type[i]==='side'&&pedS.dir[i]<0){pedOG.save();pedOG.translate(cols,0);pedOG.scale(-1,1)}
+    pedOG.drawImage(S.im,k*S.w,0,S.w,S.h,0,0,cols,rows);if(pedS.type[i]==='side'&&pedS.dir[i]<0) pedOG.restore();
+    const d=pedOG.getImageData(0,0,cols,rows).data,x0=pedS.xs[i]*w-cols*pitch/2;
+    g.fillStyle='#E8F5C8';g.globalAlpha=a*.4;g.beginPath();
+    for(let j=0;j<rows;j++) for(let q=0;q<cols;q++){const al=d[(j*cols+q)*4+3]/255;if(al<.12) continue;
+      const r=pitch*.42*Math.sqrt(al),x=x0+(q+.5)*pitch,y=y0+(j+.5)*pitch;g.moveTo(x+r,y);g.arc(x,y,r,0,6.283)}
+    g.fill();g.globalAlpha=1}
 }
 let scrub=false;
 function sigTicker(t){
@@ -390,7 +401,7 @@ function sigTicker(t){
   const loop=now=>{if(!alive(t)) return;const f=v.currentTime*24,u=Math.max(0,Math.min(1,(f-MARKS[0][0])/(MARKS[5][0]-MARKS[0][0])));
     if(!scrub) wk.style.left=(u*100)+'%';
     let a=-1;MARKS.forEach((m,i)=>{if(f>=m[0]-6)a=i});bs.forEach((b,i)=>b.classList.toggle('on',i===a));
-    if(now-last>180&&!v.paused){ph^=1;drawWalker(ph);last=now}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+    if(now-last>180&&!v.paused){ph^=1;drawWalker(ph);last=now}if(PEDQ) pedsDraw(f,now,!v.paused);requestAnimationFrame(loop)};if(PEDQ) pedsOn(true);requestAnimationFrame(loop);
 }
 function sigOff(){const v=L.signal;if(v) v.pause();$('#marks').style.display='none';pedsOn(false)}
 
