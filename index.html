@@ -33,7 +33,12 @@ img,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:non
 </style>
 </head>
 <body data-theme="dark">
-<div id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg><b>BEAD의 하루는 위쪽 화면에서</b><span>벽면 프로젝션에서 이어집니다</span></div>
+<div id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg><b>BEAD의 하루는 위쪽 화면에서</b><span>벽면 프로젝션에서 이어집니다</span><ol id="dayList">
+<li><em>출근</em><p>여러 대가 줄지어 골목을 돌며 사람을 태우고, 마포구청역까지 한 번에 실어 나른다.</p></li>
+<li><em>낮</em><p>한 대씩 흩어져 부르는 곳으로 간다. 장을 보러, 병원에, 동네 안 짧은 이동.</p></li>
+<li><em>퇴근</em><p>역에서 내린 사람들을 골목 안 집 앞까지 데려다준다.</p></li>
+<li><em>심야</em><p>몇 대만 남아 호출을 받고, 나머지는 차고지에서 충전하며 기다린다.</p></li>
+</ol></div>
 
 <style>
 #bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
@@ -163,6 +168,28 @@ body.attract #hint{opacity:1}
 #desc.open #descBox{opacity:1;transform:none}
 #descBox b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:8px}
 #descBox span{display:block;font-size:13.5px;line-height:1.65;color:var(--mute)}
+#dayList{list-style:none;margin:44px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;text-align:left;width:min(88vw,980px);pointer-events:none}
+#dayList li{border-top:1px solid var(--line);padding-top:14px}
+#dayList em{display:block;font-style:normal;font-size:15px;font-weight:700;margin-bottom:6px}
+#dayList p{margin:0;font-size:13px;line-height:1.6;color:var(--mute)}
+@media (orientation:portrait){
+ #bgv{object-fit:contain}
+ #desc{top:112px}
+ #descBox{width:min(80vw,420px)}
+ #resL{left:6vw;right:6vw;width:auto;top:118px;bottom:auto}
+ #resL h2{font-size:44px}
+ #tabs{margin:20px 0 18px}
+ .pane p{max-width:none;margin-bottom:14px}
+ .big{grid-template-columns:repeat(3,1fr)}
+ .big div{font-size:34px}
+ #resR{left:0;right:0;top:auto;bottom:96px;height:46vh}
+ #resMap{inset:0 4vw}
+ #resPh,#resDrt{inset:0 4vw}
+ #resDrt table{font-size:13px}
+ #resDrt th,#resDrt td{padding:10px 8px}
+ #dayList{grid-template-columns:repeat(2,minmax(0,1fr));width:84vw;gap:26px 22px}
+ #up{top:46%}
+}
 #resBig{position:fixed;inset:0;background:rgba(10,13,17,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
 #resBig.on{opacity:1;pointer-events:auto}
 #resBig img{max-width:88vw;max-height:84vh;border-radius:10px}
@@ -249,6 +276,7 @@ function resize(){
   Object.assign(stage.style,{left:RR.x+'px',top:RR.y+'px',width:w+'px',height:h+'px'});
   Object.assign($('#marks').style,{left:(RR.x+w*.16)+'px',width:(w*.68)+'px',top:(RR.y+h-64)+'px'});
   setProg();
+  const pc=document.getElementById('peds');if(pc&&pc.style.opacity==='1'&&typeof pedsOn==='function') pedsOn(true);
 }
 
 /* ---------- media layers (full-resolution video per segment) ---------- */
