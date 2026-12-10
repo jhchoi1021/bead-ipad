@@ -118,8 +118,8 @@ body.attract #hint{opacity:1}
 #resL{position:absolute;left:max(6vw,40px);top:130px;width:31vw;bottom:110px;display:flex;flex-direction:column}
 #resL .kick{font-size:12px;letter-spacing:.08em;color:var(--mute)}
 #resL h2{margin:10px 0 0;font-size:clamp(40px,4.6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
-#tabs{display:flex;gap:8px;margin:28px 0 30px}
-#tabs .chip{min-width:72px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 30px}
+#tabs .chip{white-space:nowrap;font-size:13px;padding:8px 12px}
 .pane{display:none;animation:pin .5s ease}
 .pane.on{display:block}
 @keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -132,6 +132,11 @@ body.attract #hint{opacity:1}
 #resMap{position:absolute;inset:0 70px 0 0;transition:opacity .6s}
 #resMap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #resMap.dim{opacity:.18}
+#resMap.mid{opacity:.55}
+#resZone{opacity:0;transition:opacity 1.2s ease .3s}
+#resMap.zone #resZone{opacity:1}
+#toBead{margin-top:4px}
+#resH{transition:opacity .3s}
 #resPh{position:absolute;inset:0 84px 0 0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
 #resPh.on{opacity:1;pointer-events:auto}
 #resPh img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:10px;cursor:pointer}
@@ -154,27 +159,32 @@ body.attract #hint{opacity:1}
 </style>
 <section id="res" aria-label="골목 리서치">
  <div id="resL">
-  <div class="kick">01 골목</div>
-  <h2>성산2동.</h2>
-  <div id="tabs"><button class="chip on" data-t="now">현황</button><button class="chip" data-t="site">현장</button><button class="chip" data-t="drt">DRT</button><button class="chip" data-t="move">이동</button></div>
-  <div class="pane on" data-p="now">
-   <p><b>다세대·다가구 주택이 빽빽한 언덕 동네.</b> 폭 4m 남짓한 골목, 15%가 넘는 경사, 양쪽에 늘어선 주차. 버스도 택시도 들어오기 어려운 이곳이 BEAD가 다니는 곳이다.</p>
+  <div class="kick" id="resK">01 골목</div>
+  <h2 id="resH">수요응답형 교통.</h2>
+  <div id="tabs"><button class="chip on" data-t="drt">DRT</button><button class="chip" data-t="shade">교통 음영</button><button class="chip" data-t="now">서울의 골목</button><button class="chip" data-t="site">현장</button><button class="chip" data-t="move">이동</button></div>
+  <div class="pane on" data-p="drt" data-h="수요응답형 교통." data-k="01 골목 · DRT">
+   <p><b>정해진 노선 대신, 부르는 곳으로.</b> DRT(Demand Responsive Transport)는 승객의 실시간 호출에 맞춰 경로와 정차 위치를 바꾸는 대중교통이다. 버스처럼 함께 타고, 택시처럼 가까이 온다.</p>
+  </div>
+  <div class="pane" data-p="shade" data-h="교통 음영." data-k="01 골목 · 교통 음영">
+   <p><b>DRT는 교통 음영에서 자란다.</b> 노선형 대중교통이 제대로 작동하지 않는 곳에서 생겨나기 때문에, 지금은 대중교통이 아직 갖춰지지 않은 신도시를 중심으로 운행되고 있다.</p>
+   <p><b>그런데 서울은 괜찮을까?</b> 우리는 촘촘한 간선 교통망을 보며 서울의 대중교통을 칭찬하지만, 블록 안으로 한 걸음 들어가면 이야기가 달라진다.</p>
+  </div>
+  <div class="pane" data-p="now" data-h="서울의 골목." data-k="01 골목 · 마포구 성산2동">
+   <p><b>블록 안의 교통 음영.</b> 대중교통이 닿지 않는 대단지 아파트, 승합차조차 지나가기 어려운 다세대 주택지. 역이 있어도 역까지는 걸어야 하고, 그 길은 보차 혼용·좁은 폭·경사로 가득하다.</p>
    <div class="big"><div>3.8만<span>성산2동 인구</span></div><div>1.4만<span>마포구청역 하루 승차</span></div><div>15%<span>설계 기준 경사 (진입각 25°)</span></div></div>
   </div>
-  <div class="pane" data-p="site">
-   <p><b>걸어서 본 골목.</b> 언덕을 따라 꺾이는 좁은 길, 길가를 채운 주차, 계단과 급경사. 사진을 누르면 크게 볼 수 있다.</p>
+  <div class="pane" data-p="site" data-h="걸어서 본 골목." data-k="01 골목 · 현장">
+   <p>언덕을 따라 꺾이는 좁은 길, 길가를 채운 주차, 계단과 급경사. 사진을 누르면 크게 볼 수 있다.</p>
+   <p><b>기존 승합차형 DRT로는 들어가기 어려운 곳.</b> 한국 어디서나 볼 수 있는 이 골목에 맞는 자율주행 차량과 시스템, BEAD를 만들었다.</p>
+   <button class="chip" id="toBead">BEAD 보기 ›</button>
   </div>
-  <div class="pane" data-p="drt">
-   <p><b>고정 노선에서, 부르는 곳으로.</b> DRT(수요응답형 교통)는 실시간 호출에 맞춰 경로를 바꾸는 대중교통이다. 버스처럼 함께 타고, 택시처럼 가까이 온다.</p>
-   <p>BEAD는 출퇴근 시간엔 여러 대가 줄지어 역까지 실어 나르고, 한산한 시간엔 한 대씩 흩어져 골목 안까지 들어간다.</p>
-  </div>
-  <div class="pane" data-p="move">
+  <div class="pane" data-p="move" data-h="이동." data-k="01 골목 · 생활이동">
    <p><b>사람들은 어떻게 움직이나.</b> 수도권 생활이동 데이터로 성산2동에 드나드는 이동을 시간대별로 본다.</p>
    <div class="wip">준비 중 — 데이터 정리 후 들어감 (전시 화면에는 아직 안 보임)</div>
   </div>
  </div>
  <div id="resR">
-  <div id="resMap"><img src="r/roads.webp" alt=""><img src="r/map.svg" alt="성산2동 도로·건물 지도, 다세대·다가구 주택지 강조"></div>
+  <div id="resMap"><img src="r/roads.webp" alt=""><img src="r/map_base.svg" alt="성산2동 도로·건물 지도"><img id="resZone" src="r/map_zone.svg" alt="다세대·다가구 주택지"></div>
   <div id="resDrt"><table>
    <thead><tr><th></th><th>노선버스</th><th class="hl">DRT<small>고정 노선과 택시 사이</small></th><th>택시</th></tr></thead>
    <tbody>
@@ -333,7 +343,7 @@ async function moveSeq(t,start){
     if(!await play(m,t)) return;if(!await wait(500,t)) return}
 }
 const P={
- async alley(t){cut(null);word('');resTab('now');$('#res').classList.add('on')},
+ async alley(t){cut(null);word('');resTab('drt');$('#res').classList.add('on')},
  async bead(t){
    tt={name:'tt_drive',i:0,drag:false,last:0};
    chips([['tt_drive','주행'],['tt_board','승차']],'tt_drive',async k=>{tt.last=performance.now();chipOn(k);await ready(lay(k));tt.name=k;ttShow();await raf();cut(L[k])});
@@ -495,11 +505,15 @@ addEventListener('resize',resize);
 /* ---------- research (alley) ---------- */
 function resTab(k){
   document.querySelectorAll('#tabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
-  document.querySelectorAll('#res .pane').forEach(p=>p.classList.toggle('on',p.dataset.p===k));
-  $('#resPh').classList.toggle('on',k==='site');$('#resDrt').classList.toggle('on',k==='drt');$('#resMap').classList.toggle('dim',k!=='now');$('#resMap').style.opacity=(k==='site'||k==='drt')?0:'';
+  let P=null;document.querySelectorAll('#res .pane').forEach(p=>{const on=p.dataset.p===k;p.classList.toggle('on',on);if(on) P=p});
+  if(P){$('#resH').textContent=P.dataset.h;$('#resK').textContent=P.dataset.k}
+  $('#resPh').classList.toggle('on',k==='site');$('#resDrt').classList.toggle('on',k==='drt');
+  const M=$('#resMap');M.classList.toggle('dim',k==='move');M.classList.toggle('mid',k==='shade');M.classList.toggle('zone',k==='now');
+  M.style.opacity=(k==='site'||k==='drt')?0:'';
 }
 document.querySelectorAll('#tabs .chip').forEach(b=>b.addEventListener('pointerup',e=>{e.stopPropagation();poke();resTab(b.dataset.t)}));
 document.querySelectorAll('#resPh img').forEach(im=>im.addEventListener('pointerup',e=>{e.stopPropagation();poke();const B=$('#resBig');B.querySelector('img').src=im.src;B.classList.add('on')}));
+$('#toBead').addEventListener('pointerup',e=>{e.stopPropagation();poke();next()});
 $('#resBig').addEventListener('pointerup',e=>{e.stopPropagation();$('#resBig').classList.remove('on')});
 resize();attract();poke();
 log('v5 · fsEnabled='+document.fullscreenEnabled+' webkit='+document.webkitFullscreenEnabled+' standalone='+navigator.standalone+' · '+navigator.userAgent.slice(0,90));
