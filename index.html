@@ -102,7 +102,7 @@ body.attract #hint{opacity:1}
 #logo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s}
 #hub{position:fixed;inset:0;background:rgba(19,26,34,.95);color:#E8EDF2;display:flex;flex-direction:column;justify-content:center;gap:4vh;padding:0 8vw;opacity:0;pointer-events:none;transition:opacity .4s}
 #hub.on{opacity:1;pointer-events:auto}
-#hub nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2vw}
+#hub nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2vw}
 #hub nav button{font:inherit;color:inherit;background:none;border:0;border-top:1px solid rgba(232,237,242,.25);padding:18px 0 0;text-align:left;font-size:clamp(20px,2.4vw,32px);font-weight:700;cursor:pointer;min-height:44px}
 #hub nav button span{display:block;font-size:12px;font-weight:400;opacity:.5;margin-bottom:8px}
 #hub nav button.on{border-top-color:#E8EDF2}
@@ -110,6 +110,59 @@ body.attract #hint{opacity:1}
 #hub .row button{font:inherit;color:inherit;background:none;border:1px solid rgba(232,237,242,.3);border-radius:999px;padding:10px 18px;cursor:pointer}
 #load{position:fixed;right:max(3.5vw,22px);bottom:96px;font-size:12px;color:var(--mute);opacity:0;transition:opacity .3s}
 </style>
+<style>
+#res{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
+#res.on{opacity:1}
+#res.on #resL{pointer-events:auto}
+#navL,#navR,#top,#cap{z-index:10}
+#resL{position:absolute;left:max(6vw,40px);top:130px;width:31vw;bottom:110px;display:flex;flex-direction:column}
+#resL .kick{font-size:12px;letter-spacing:.08em;color:var(--mute)}
+#resL h2{margin:10px 0 0;font-size:clamp(40px,4.6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+#tabs{display:flex;gap:8px;margin:28px 0 30px}
+#tabs .chip{min-width:72px}
+.pane{display:none;animation:pin .5s ease}
+.pane.on{display:block}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pane p{margin:0 0 26px;font-size:15px;line-height:1.65;color:var(--mute);max-width:34ch}
+.pane p b{color:var(--ink);font-weight:500}
+.big{display:grid;gap:18px}
+.big div{font-size:clamp(34px,3.6vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.big span{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:6px}
+#resR{position:absolute;left:40vw;right:0;top:96px;bottom:92px}
+#resMap{position:absolute;inset:0 70px 0 0;width:calc(100% - 70px);width:100%;height:100%;object-fit:contain;transition:opacity .6s}
+#resMap.dim{opacity:.18}
+#resPh{position:absolute;inset:0 84px 0 0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;opacity:0;pointer-events:none;transition:opacity .6s}
+#resPh.on{opacity:1;pointer-events:auto}
+#resPh img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:10px;cursor:pointer}
+#resPh.on img{pointer-events:auto}
+#resBig{position:fixed;inset:0;background:rgba(10,13,17,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}
+#resBig.on{opacity:1;pointer-events:auto}
+#resBig img{max-width:88vw;max-height:84vh;border-radius:10px}
+.wip{font-size:12px;color:var(--lime);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;line-height:1.6}
+</style>
+<section id="res" aria-label="골목 리서치">
+ <div id="resL">
+  <div class="kick">01 골목</div>
+  <h2>성산2동.</h2>
+  <div id="tabs"><button class="chip on" data-t="now">현황</button><button class="chip" data-t="site">현장</button><button class="chip" data-t="move">이동</button></div>
+  <div class="pane on" data-p="now">
+   <p><b>다세대·다가구 주택이 빽빽한 언덕 동네.</b> 폭 4m 남짓한 골목, 15%가 넘는 경사, 양쪽에 늘어선 주차. 버스도 택시도 들어오기 어려운 이곳이 BEAD가 다니는 곳이다.</p>
+   <div class="big"><div>3.8만<span>성산2동 인구</span></div><div>1.4만<span>마포구청역 하루 승차</span></div><div>15%<span>설계 기준 경사 (진입각 25°)</span></div></div>
+  </div>
+  <div class="pane" data-p="site">
+   <p><b>걸어서 본 골목.</b> 언덕을 따라 꺾이는 좁은 길, 길가를 채운 주차, 계단과 급경사. 사진을 누르면 크게 볼 수 있다.</p>
+  </div>
+  <div class="pane" data-p="move">
+   <p><b>사람들은 어떻게 움직이나.</b> 수도권 생활이동 데이터로 성산2동에 드나드는 이동을 시간대별로 본다.</p>
+   <div class="wip">준비 중 — 데이터 정리 후 들어감 (전시 화면에는 아직 안 보임)</div>
+  </div>
+ </div>
+ <div id="resR">
+  <img id="resMap" src="r/map.svg" alt="성산2동 건물 지도, 다세대·다가구 주택지 강조">
+  <div id="resPh"><img src="r/f1.jpg" alt=""><img src="r/f2.jpg" alt=""><img src="r/f3.jpg" alt=""><img src="r/f4.jpg" alt=""><img src="r/f5.jpg" alt=""><img src="r/f6.jpg" alt=""></div>
+ </div>
+</section>
+<div id="resBig"><img alt=""></div>
 <div id="word"></div>
 <div id="hint"><i></i>화면을 터치해 보세요<span>Touch to begin</span></div>
 <canvas id="logo"></canvas>
@@ -124,6 +177,7 @@ body.attract #hint{opacity:1}
 {
 const DBG=/debug/.test(location.search);let dbgEl=null;
 function log(m){if(!DBG) return;if(!dbgEl){dbgEl=document.createElement('pre');dbgEl.style.cssText='position:fixed;left:8px;top:8px;z-index:99;background:rgba(0,0,0,.75);color:#C6FF3D;font:12px/1.4 monospace;padding:8px;margin:0;pointer-events:none;max-width:60vw;white-space:pre-wrap';document.body.appendChild(dbgEl)}dbgEl.textContent=(dbgEl.textContent+'\n'+m).split('\n').slice(-14).join('\n')}
+const RES=/research/.test(location.search);
 const CH=['BEAD','다가가기','타는 법','하루'];
 const STEPS=[
  {id:'bead',ch:0,theme:'light',ttl:'BEAD',sub:'끌어서 돌려 보기'},
@@ -133,6 +187,7 @@ const STEPS=[
  {id:'wheel',ch:2,theme:'light',ttl:'휠체어'},
  {id:'bike',ch:2,theme:'light',ttl:'자전거'},
  {id:'day',ch:3,theme:'dark',ttl:'하루'}];
+if(RES){CH.unshift('골목');STEPS.forEach(x=>x.ch++);STEPS.unshift({id:'alley',ch:0,theme:'dark',ttl:'골목',sub:'성산2동'})}
 const MARKS=[[48,'대기'],[144,'옆 보행자'],[300,'양옆'],[432,'앞 횡단'],[560,'STOP'],[648,'출발']];
 const AW=2048,AH=1100;
 const $=s=>document.querySelector(s);
@@ -252,7 +307,7 @@ async function moveSeq(t,start){
     if(!await play(m,t)) return;if(!await wait(500,t)) return}
 }
 const P={
- async alley(t){word('골목<small>리서치 내용은 준혁 정리 후 들어감 (가안)</small>');bgv.style.opacity=.3;bgv.play().catch(()=>{});cut(null)},
+ async alley(t){cut(null);word('');resTab('now');$('#res').classList.add('on')},
  async bead(t){
    tt={name:'tt_drive',i:0,drag:false,last:0};
    chips([['tt_drive','주행'],['tt_board','승차']],'tt_drive',async k=>{tt.last=performance.now();chipOn(k);await ready(lay(k));tt.name=k;ttShow();await raf();cut(L[k])});
@@ -312,7 +367,7 @@ function goto(n,seq=false){
   const prev=step>=0?STEPS[step].id:null,s=STEPS[n],t=++TOK;
   const keepSig=seq&&prev==='sense'&&s.id==='board';
   if(!keepSig) sigOff();
-  $('#up').classList.remove('on');
+  $('#up').classList.remove('on');$('#res').classList.remove('on');$('#resBig').classList.remove('on');
   if(prev==='alley') bgv.style.opacity=0;
   word('');step=n;
   document.body.dataset.theme=keepSig?'signal':s.theme;
@@ -336,7 +391,7 @@ async function intro(){
 
 /* ---------- attract ---------- */
 function attract(){
-  ++TOK;mode='attract';step=-1;sigOff();cut(null);word('');$('#up').classList.remove('on');$('#hub').classList.remove('on');$('#logo').style.opacity=0;if(LM) LM.stop();
+  ++TOK;mode='attract';step=-1;sigOff();cut(null);word('');$('#up').classList.remove('on');$('#res').classList.remove('on');$('#resBig').classList.remove('on');$('#hub').classList.remove('on');$('#logo').style.opacity=0;if(LM) LM.stop();
   document.body.className='attract';document.body.dataset.theme='dark';bgv.style.opacity=1;bgv.play().catch(()=>{});
   lay('tt_drive');
 }
@@ -360,7 +415,7 @@ addEventListener('pointerup',e=>{if(!down) return;const dx=e.clientX-down.x,dy=e
   if(wasDrag&&moved) return;
   /* story: page only by the arrow buttons (or a long swipe on non-interactive steps); a tap never turns the page */
   if(mode!=='story'){if(!moved) next();return}
-  const interactive=['bead','sense'].includes(STEPS[step]&&STEPS[step].id);
+  const interactive=['alley','bead','sense'].includes(STEPS[step]&&STEPS[step].id);
   if(!interactive&&moved&&Math.abs(dx)>120&&Math.abs(dx)>Math.abs(dy)*2){dx<0?next():back()}});
 addEventListener('wheel',e=>{e.preventDefault();poke();const now=performance.now();if(now<wheelLock) return;
   wheelAcc+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
@@ -410,6 +465,16 @@ addEventListener('keydown',e=>{
 addEventListener('beforeunload',e=>{e.preventDefault();e.returnValue=''});
 
 addEventListener('resize',resize);
+
+/* ---------- research (alley) ---------- */
+function resTab(k){
+  document.querySelectorAll('#tabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+  document.querySelectorAll('#res .pane').forEach(p=>p.classList.toggle('on',p.dataset.p===k));
+  $('#resPh').classList.toggle('on',k==='site');$('#resMap').classList.toggle('dim',k!=='now');
+}
+document.querySelectorAll('#tabs .chip').forEach(b=>b.addEventListener('pointerup',e=>{e.stopPropagation();poke();resTab(b.dataset.t)}));
+document.querySelectorAll('#resPh img').forEach(im=>im.addEventListener('pointerup',e=>{e.stopPropagation();poke();const B=$('#resBig');B.querySelector('img').src=im.src;B.classList.add('on')}));
+$('#resBig').addEventListener('pointerup',e=>{e.stopPropagation();$('#resBig').classList.remove('on')});
 resize();attract();poke();
 log('v5 · fsEnabled='+document.fullscreenEnabled+' webkit='+document.webkitFullscreenEnabled+' standalone='+navigator.standalone+' · '+navigator.userAgent.slice(0,90));
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>log('fs now: '+!!(document.fullscreenElement||document.webkitFullscreenElement))));
