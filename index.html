@@ -390,7 +390,7 @@ function sigTicker(t){
   const loop=now=>{if(!alive(t)) return;const f=v.currentTime*24,u=Math.max(0,Math.min(1,(f-MARKS[0][0])/(MARKS[5][0]-MARKS[0][0])));
     if(!scrub) wk.style.left=(u*100)+'%';
     let a=-1;MARKS.forEach((m,i)=>{if(f>=m[0]-6)a=i});bs.forEach((b,i)=>b.classList.toggle('on',i===a));
-    if(now-last>180&&!v.paused){ph^=1;drawWalker(ph);last=now}pedsDraw(f,now,!v.paused);requestAnimationFrame(loop)};pedsOn(true);requestAnimationFrame(loop);
+    if(now-last>180&&!v.paused){ph^=1;drawWalker(ph);last=now}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
 function sigOff(){const v=L.signal;if(v) v.pause();$('#marks').style.display='none';pedsOn(false)}
 
@@ -562,6 +562,11 @@ if(window.top===window) addEventListener('beforeunload',e=>{e.preventDefault();e
 
 addEventListener('resize',resize);
 
+
+function resFit(){const L=$('#resL'),R=$('#resR');if(!L||!R) return;const r=L.getBoundingClientRect();
+  if(innerHeight>innerWidth){R.style.left='';R.style.top=Math.round(r.bottom+18)+'px';R.style.bottom='96px';R.style.height='auto'}
+  else{R.style.top='';R.style.height='';R.style.bottom='';R.style.left=Math.round(Math.max(r.right+28,innerWidth*.4))+'px'}}
+addEventListener('resize',()=>setTimeout(resFit,50));
 /* ---------- research (alley) ---------- */
 function resTab(k){
   document.querySelectorAll('#tabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
@@ -570,6 +575,7 @@ function resTab(k){
   $('#resPh').classList.toggle('on',k==='site');$('#resDrt').classList.toggle('on',k==='drt');
   const M=$('#resMap');M.classList.toggle('mid',k==='shade');M.classList.toggle('zone',k==='now');
   M.style.opacity=(k==='site'||k==='drt')?0:'';
+  requestAnimationFrame(resFit);
 }
 document.querySelectorAll('#tabs .chip').forEach(b=>b.addEventListener('pointerup',e=>{e.stopPropagation();poke();resTab(b.dataset.t)}));
 document.querySelectorAll('#resPh img').forEach(im=>im.addEventListener('pointerup',e=>{e.stopPropagation();poke();const B=$('#resBig');B.querySelector('img').src=im.src;B.classList.add('on')}));
