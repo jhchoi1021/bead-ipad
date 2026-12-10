@@ -102,10 +102,14 @@ body.story #navL.off,body.story #navR.off{opacity:0;pointer-events:none}
 #up b{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:-.02em}
 #up span{display:block;font-size:15px;color:var(--mute);margin-top:12px}
 @keyframes upb{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-#hint{position:fixed;left:0;right:0;bottom:6vh;text-align:center;color:#fff;font-size:14px;opacity:0;transition:opacity .8s;text-shadow:0 1px 10px rgba(0,0,0,.55);pointer-events:none}
-#hint i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:10px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
-#hint span{opacity:.75;margin-left:12px}
-@keyframes pulse{50%{opacity:.3;transform:scale(.6)}}
+#hint{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:16px 28px 16px 20px;border-radius:999px;background:rgba(14,18,23,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:21px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;opacity:0;transition:opacity .8s;pointer-events:none;animation:hintBreath 2.4s ease-in-out infinite}
+#hint i{position:relative;width:34px;height:34px;flex:none}
+#hint i::before,#hint i::after{content:"";position:absolute;inset:0;border-radius:50%}
+#hint i::before{inset:11px;background:var(--lime)}
+#hint i::after{border:2px solid var(--lime);animation:hintRing 1.6s ease-out infinite}
+#hint span{font-size:14px;font-weight:400;opacity:.7}
+@keyframes hintRing{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.25);opacity:0}}
+@keyframes hintBreath{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.04)}}
 body.attract #hint{opacity:1}
 #logo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s}
 #hub{position:fixed;inset:0;background:rgba(19,26,34,.95);color:#E8EDF2;display:flex;flex-direction:column;justify-content:center;gap:4vh;padding:0 8vw;opacity:0;pointer-events:none;transition:opacity .4s}
