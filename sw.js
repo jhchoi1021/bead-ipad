@@ -1,6 +1,6 @@
 /* BEAD kiosk: cache everything once, then run fully offline. Handles video Range requests (Safari). */
-const CACHE='bead-v7';
-const FILES=['./','index.html','bead-logo-motion.js','manifest.json','i/for.png','i/ht.png','i/logo.png','i/icon180.png','i/icon192.png','i/icon512.png',
+const CACHE='bead-v8';
+const FILES=['./','index.html','bead-logo-motion.js','manifest.json','i/for.png','i/ht.png','i/logo.png','i/icon180.png','i/icon192.png','i/icon512.png','i/PretendardVariable.woff2','r/map_base.svg','r/map_zone.svg','r/roads.webp','r/f1.jpg','r/f2.jpg','r/f3.jpg','r/f4.jpg','r/f5.jpg','r/f6.jpg',
 'v/attract.mp4','v/T1.mp4','v/T2.mp4','v/T3.mp4','v/T4.mp4','v/T5.mp4','v/T6.mp4','v/bike.mp4','v/bike_loaded.jpg','v/board.mp4','v/crab.mp4','v/drive.mp4',
 'v/ramp.mp4','v/side.mp4','v/signal.mp4','v/signal_neutral.jpg','v/spin.mp4','v/spin_rev.mp4','v/tt_board.mp4','v/tt_drive.mp4'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);
