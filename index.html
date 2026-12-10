@@ -370,39 +370,34 @@ function pedsOn(on){const c=$('#peds');if(on){Object.assign(c.style,{left:RR.x+'
 const SIL={side:{im:new Image(),w:145,h:249},front:{im:new Image(),w:89,h:249}};SIL.side.im.src='r/sil_side.webp';SIL.front.im.src='r/sil_front.webp';
 const PEDQ=!/nopeds/.test(location.search);
 const pedOC=document.createElement('canvas'),pedOG=pedOC.getContext('2d',{willReadFrequently:true});
-const PLEAD=12;  // person leads the band by 12 video frames (0.5 s): the band reacts after the person
+/* scripted walkers (video frames @24fps), timed ~0.5 s ahead of the band so the band reacts after them.
+   Walk speed 0.8 m/s = 0.018 frame-widths per video frame; legs advance by distance (no sliding). */
+const WALKERS=[
+ {a:108,b:232,x:.86,turn:176,dir:-1,v:.0107},   // along the right side, then turns and walks off to the left
+ {a:252,b:362,x:.125},                           // along the left side
+ {a:274,b:372,x:.862},                           // along the right side
+ {a:362,b:470,x:.87,turn:380,dir:-1,v:.0114}     // crosses in front, right to left (band moves ~0.5 m/s)
+];
+function walkerAt(W,f){const t=W.turn!=null&&f>W.turn?f-W.turn:0,R=14,te=t<R?t*t/(2*R):t-R/2,u=Math.min(1,t/R);return{x:W.x+(W.dir||0)*(W.v||0)*te,blend:u*u*(3-2*u),dist:te*(W.v||0)}}
 function pedsDraw(f,now,playing){
   const c=$('#peds'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);
-  const F=Math.max(0,Math.min(PEDS.length-1,Math.round(f)+PLEAD)),want=PEDS[F]||[];
-  const dt=pedS.last?Math.min(.1,(now-pedS.last)/1000):0;pedS.last=now;if(!dt) return;
-  // true scale: band camera is orthographic, 1.85 m across the frame, centre z 0.60, ground (shadow catcher) z -0.298; sprite = 1.715 m, feet on the ground
-  const sc=w/1.85,yg=h/2+(.6+.298)*sc,dh=1.715*sc,y0=yg-dh,rows=96,pitch=dh/rows,stride=1.16*sc;
-  for(let i=0;i<2;i++){const tx=want[i];
-    if(tx!=null){
-      if(pedS.xs[i]==null||(pedS.al[i]||0)<.02||Math.abs(pedS.xs[i]-tx)>.2){pedS.xs[i]=tx;pedS.v[i]=0;pedS.sb[i]=0;pedS.ph[i]=0;if((pedS.al[i]||0)>=.02) pedS.al[i]=0}
-      const ox=pedS.xs[i];pedS.xs[i]+=(tx-pedS.xs[i])*Math.min(1,dt*4);
-      const vi=(pedS.xs[i]-ox)*w/dt;pedS.v[i]=(pedS.v[i]||0)+(vi-(pedS.v[i]||0))*Math.min(1,dt*3);
-      pedS.al[i]=Math.min(1,(pedS.al[i]||0)+dt*1.4)}
-    else pedS.al[i]=Math.max(0,(pedS.al[i]||0)-dt*1.2);
-    if(pedS.xs[i]==null) continue;
-    // side view while actually moving sideways (hysteresis), facing the way it moves; front view otherwise
-    const sp=Math.abs(pedS.v[i]||0),on=sp>w*.05,off=sp<w*.02;
-    if(on){pedS.dir[i]=(pedS.v[i]<0)?-1:1}
-    const tgt=on?1:off?0:(pedS.sb[i]>.5?1:0);pedS.sb[i]=(pedS.sb[i]||0)+(tgt-(pedS.sb[i]||0))*Math.min(1,dt*5);
-    if(playing) pedS.ph[i]+=pedS.sb[i]>.5?sp*dt/stride*42:dt*42/2.6;
-  }
-  for(let i=0;i<2;i++){const a=pedS.al[i]||0;if(a<=.01||pedS.xs[i]==null) continue;const k=Math.floor(pedS.ph[i])%42;
-    for(const [S,wt,flip] of [[SIL.front,1-pedS.sb[i],false],[SIL.side,pedS.sb[i],pedS.dir[i]<0]]){
-      if(wt<.03||!S.im.complete) continue;const cols=Math.round(rows*S.w/S.h);
-      pedOC.width=cols;pedOC.height=rows;pedOG.clearRect(0,0,cols,rows);
-      if(flip){pedOG.save();pedOG.translate(cols,0);pedOG.scale(-1,1)}
-      pedOG.drawImage(S.im,k*S.w,0,S.w,S.h,0,0,cols,rows);if(flip) pedOG.restore();
-      const d=pedOG.getImageData(0,0,cols,rows).data,x0=pedS.xs[i]*w-cols*pitch/2;
-      g.fillStyle='#E8F5C8';g.globalAlpha=a*wt*.4;g.beginPath();
-      for(let j=0;j<rows;j++) for(let q=0;q<cols;q++){const al=d[(j*cols+q)*4+3]/255;if(al<.12) continue;
-        const r=pitch*.42*Math.sqrt(al),x=x0+(q+.5)*pitch,y=y0+(j+.5)*pitch;g.moveTo(x+r,y);g.arc(x,y,r,0,6.283)}
-      g.fill()}
-    g.globalAlpha=1}
+  const sc=w/1.85,yg=h/2+(.6+.298)*sc,dh=1.715*sc,y0=yg-dh,rows=96,pitch=dh/rows,strideW=1.16/1.85;
+  for(const W of WALKERS){
+    if(f<W.a-1||f>W.b+1) continue;
+    const st=walkerAt(W,f);let fade=Math.min(1,(f-W.a)/14,(W.b-f)/30);if(fade<=0) continue;fade=fade*fade*(3-2*fade);
+    for(const [S,wt] of [[SIL.front,1-st.blend],[SIL.side,st.blend]]){
+    if(wt<.02||!S.im.complete) continue;
+    const side=S===SIL.side,k=side?Math.floor(st.dist/strideW*42)%42:Math.floor(f/24*42/1.5)%42;
+    const flip=side&&W.dir<0,cols=Math.round(rows*S.w/S.h);
+    pedOC.width=cols;pedOC.height=rows;pedOG.clearRect(0,0,cols,rows);
+    if(flip){pedOG.save();pedOG.translate(cols,0);pedOG.scale(-1,1)}
+    pedOG.drawImage(S.im,k*S.w,0,S.w,S.h,0,0,cols,rows);if(flip) pedOG.restore();
+    const d=pedOG.getImageData(0,0,cols,rows).data,x0=st.x*w-cols*pitch/2;
+    g.fillStyle='#E8F5C8';g.globalAlpha=fade*wt*.4;g.beginPath();
+    for(let j=0;j<rows;j++) for(let q=0;q<cols;q++){const al=d[(j*cols+q)*4+3]/255;if(al<.12) continue;
+      const r=pitch*.42*Math.sqrt(al),x=x0+(q+.5)*pitch,y=y0+(j+.5)*pitch;if(y>h+r) continue;g.moveTo(x+r,y);g.arc(x,y,r,0,6.283)}
+    g.fill()}
+g.globalAlpha=1}
 }
 let scrub=false;
 function sigTicker(t){
