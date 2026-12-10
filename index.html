@@ -33,6 +33,7 @@ img,video,canvas{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:non
 </style>
 </head>
 <body data-theme="dark">
+<div id="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg><b>BEAD의 하루는 위쪽 화면에서</b><span>벽면 프로젝션에서 이어집니다</span></div>
 
 <style>
 #bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
@@ -87,6 +88,12 @@ body.story #navL.off,body.story #navR.off{opacity:0;pointer-events:none}
 <style>
 #word{position:fixed;left:max(6vw,24px);bottom:20vh;font-size:clamp(48px,7vw,96px);font-weight:700;letter-spacing:-.03em;line-height:1;opacity:0;transition:opacity .8s}
 #word small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:18px}
+#up{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .8s;pointer-events:none;z-index:5}
+#up.on{opacity:1}
+#up svg{width:56px;height:56px;display:block;margin:0 auto 18px;animation:upb 1.6s ease-in-out infinite}
+#up b{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:700;letter-spacing:-.02em}
+#up span{display:block;font-size:15px;color:var(--mute);margin-top:12px}
+@keyframes upb{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 #hint{position:fixed;left:0;right:0;bottom:6vh;text-align:center;color:#fff;font-size:14px;opacity:0;transition:opacity .8s;text-shadow:0 1px 10px rgba(0,0,0,.55);pointer-events:none}
 #hint i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:10px;vertical-align:1px;animation:pulse 1.6s ease-in-out infinite}
 #hint span{opacity:.75;margin-left:12px}
@@ -117,16 +124,15 @@ body.attract #hint{opacity:1}
 {
 const DBG=/debug/.test(location.search);let dbgEl=null;
 function log(m){if(!DBG) return;if(!dbgEl){dbgEl=document.createElement('pre');dbgEl.style.cssText='position:fixed;left:8px;top:8px;z-index:99;background:rgba(0,0,0,.75);color:#C6FF3D;font:12px/1.4 monospace;padding:8px;margin:0;pointer-events:none;max-width:60vw;white-space:pre-wrap';document.body.appendChild(dbgEl)}dbgEl.textContent=(dbgEl.textContent+'\n'+m).split('\n').slice(-14).join('\n')}
-const CH=['골목','BEAD','다가가기','타는 법','하루'];
+const CH=['BEAD','다가가기','타는 법','하루'];
 const STEPS=[
- {id:'alley',ch:0,theme:'dark',ttl:'골목'},
- {id:'bead',ch:1,theme:'light',ttl:'BEAD',sub:'끌어서 돌려 보기'},
- {id:'move',ch:2,theme:'light',ttl:'다니는 법'},
- {id:'sense',ch:2,theme:'light',ttl:'사람을 알아보는 법'},
- {id:'board',ch:3,theme:'light',ttl:'계단으로'},
- {id:'wheel',ch:3,theme:'light',ttl:'휠체어'},
- {id:'bike',ch:3,theme:'light',ttl:'자전거'},
- {id:'day',ch:4,theme:'dark',ttl:'하루'}];
+ {id:'bead',ch:0,theme:'light',ttl:'BEAD',sub:'끌어서 돌려 보기'},
+ {id:'move',ch:1,theme:'light',ttl:'다니는 법'},
+ {id:'sense',ch:1,theme:'light',ttl:'사람을 알아보는 법'},
+ {id:'board',ch:2,theme:'light',ttl:'계단으로'},
+ {id:'wheel',ch:2,theme:'light',ttl:'휠체어'},
+ {id:'bike',ch:2,theme:'light',ttl:'자전거'},
+ {id:'day',ch:3,theme:'dark',ttl:'하루'}];
 const MARKS=[[48,'대기'],[144,'옆 보행자'],[300,'양옆'],[432,'앞 횡단'],[560,'STOP'],[648,'출발']];
 const AW=2048,AH=1100;
 const $=s=>document.querySelector(s);
@@ -286,9 +292,9 @@ const P={
  async wheel(t,prev){
    for(const n of ['T4','ramp','T5','side']) lay(n);
    if(!(prev==='board'&&cur===L.board)){if(!await frame('T4',0,t,'fade')||!await wait(420,t)) return}
-   caption(STEPS[5],'램프 펼침');
+   caption(STEPS.find(x=>x.id==='wheel'),'램프 펼침');
    if(!await play('T4',t)||!await play('ramp',t)) return;
-   caption(STEPS[5],'좌석 접힘');
+   caption(STEPS.find(x=>x.id==='wheel'),'좌석 접힘');
    await play('T5',t)&&await play('side',t);
  },
  async bike(t,prev){
@@ -297,15 +303,16 @@ const P={
    if(!await play('T6',t)||!await play('bike',t)) return;
    if(!await wait(500,t)) return;await frame('bike_loaded.jpg',0,t,'slow');
  },
- async day(t){cut(null);word('하루<small>07:38 시뮬레이션 — 프로젝션 영상 연결 예정 (가안)</small>')}
+ async day(t){cut(null);word('');$('#up').classList.add('on')}
 };
-const PRELOAD={alley:['tt_drive'],bead:['T1','drive'],move:['T2','spin_rev'],sense:['T3','board'],board:['T4','ramp'],wheel:['T5','side','T6']};
+const PRELOAD={bead:['T1','drive'],move:['T2','spin_rev'],sense:['T3','board'],board:['T4','ramp'],wheel:['T5','side','T6']};
 
 function goto(n,seq=false){
   if(n<0||n>=STEPS.length) return;
   const prev=step>=0?STEPS[step].id:null,s=STEPS[n],t=++TOK;
   const keepSig=seq&&prev==='sense'&&s.id==='board';
   if(!keepSig) sigOff();
+  $('#up').classList.remove('on');
   if(prev==='alley') bgv.style.opacity=0;
   word('');step=n;
   document.body.dataset.theme=keepSig?'signal':s.theme;
@@ -329,7 +336,7 @@ async function intro(){
 
 /* ---------- attract ---------- */
 function attract(){
-  ++TOK;mode='attract';step=-1;sigOff();cut(null);word('');$('#hub').classList.remove('on');$('#logo').style.opacity=0;if(LM) LM.stop();
+  ++TOK;mode='attract';step=-1;sigOff();cut(null);word('');$('#up').classList.remove('on');$('#hub').classList.remove('on');$('#logo').style.opacity=0;if(LM) LM.stop();
   document.body.className='attract';document.body.dataset.theme='dark';bgv.style.opacity=1;bgv.play().catch(()=>{});
   lay('tt_drive');
 }

@@ -1,5 +1,5 @@
 /* BEAD kiosk: cache everything once, then run fully offline. Handles video Range requests (Safari). */
-const CACHE='bead-v5';
+const CACHE='bead-v6';
 const FILES=['./','index.html','bead-logo-motion.js','manifest.json','i/for.png','i/ht.png','i/logo.png','i/icon180.png','i/icon192.png','i/icon512.png',
 'v/attract.mp4','v/T1.mp4','v/T2.mp4','v/T3.mp4','v/T4.mp4','v/T5.mp4','v/T6.mp4','v/bike.mp4','v/bike_loaded.jpg','v/board.mp4','v/crab.mp4','v/drive.mp4',
 'v/ramp.mp4','v/side.mp4','v/signal.mp4','v/signal_neutral.jpg','v/spin.mp4','v/spin_rev.mp4','v/tt_board.mp4','v/tt_drive.mp4'];
