@@ -375,7 +375,8 @@ function pedsDraw(f,now,playing){
   const c=$('#peds'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);
   const F=Math.max(0,Math.min(PEDS.length-1,Math.round(f)+PLEAD)),want=PEDS[F]||[];
   const dt=pedS.last?Math.min(.1,(now-pedS.last)/1000):0;pedS.last=now;if(!dt) return;
-  const dh=h*.9,y0=h*.99-dh,rows=58,pitch=dh/rows,stride=1.16*dh/1.8;
+  // true scale: band camera is orthographic, 1.85 m across the frame, centre 0.60 m above the ground; sprite = 1.715 m, feet on the ground
+  const sc=w/1.85,yg=h/2+.6*sc,dh=1.715*sc,y0=yg-dh,rows=96,pitch=dh/rows,stride=1.16*sc;
   for(let i=0;i<2;i++){const tx=want[i];
     if(tx!=null){
       if(pedS.xs[i]==null||(pedS.al[i]||0)<.02||Math.abs(pedS.xs[i]-tx)>.2){pedS.xs[i]=tx;pedS.v[i]=0;pedS.sb[i]=0;pedS.ph[i]=0;if((pedS.al[i]||0)>=.02) pedS.al[i]=0}
