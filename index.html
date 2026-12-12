@@ -253,7 +253,8 @@ body.attract #hint{opacity:1}
 {
 const DBG=/debug/.test(location.search);let dbgEl=null;
 function log(m){if(!DBG) return;if(!dbgEl){dbgEl=document.createElement('pre');dbgEl.style.cssText='position:fixed;left:8px;top:8px;z-index:99;background:rgba(0,0,0,.75);color:#C6FF3D;font:12px/1.4 monospace;padding:8px;margin:0;pointer-events:none;max-width:60vw;white-space:pre-wrap';document.body.appendChild(dbgEl)}dbgEl.textContent=(dbgEl.textContent+'\n'+m).split('\n').slice(-14).join('\n')}
-const RES=/research/.test(location.search);
+const RES=(()=>{const q=location.search;try{if(/nores/.test(q)){localStorage.removeItem('bead-res');return false}
+  if(/research/.test(q)){localStorage.setItem('bead-res','1');return true}return localStorage.getItem('bead-res')==='1'}catch(e){return /research/.test(q)}})();
 const CH=['BEAD','다가가기','타는 법','하루'];
 const STEPS=[
  {id:'bead',ch:0,theme:'light',ttl:'BEAD',sub:'끌어서 돌려 보기'},
